@@ -130,7 +130,7 @@ function resetProgress() {
   j3.classList.add("gone");
   j4.classList.add("gone");
 
-  document.getElementById("checkmark").src = "images/lego/checkmark.png";
+  document.getElementById("checkmark").classList.remove("gone");
   document.getElementById("x-img").classList.add("gone");
   document.getElementById("confetti-img").classList.add("gone");
 
