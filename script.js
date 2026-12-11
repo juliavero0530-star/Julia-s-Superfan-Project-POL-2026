@@ -25,7 +25,7 @@ function showUpdo() {
 }
 function showAfro() {
   const headSlot = document.getElementById("hair-slot");
-  headSlot.src = "images/lego/afroz.png";
+  headSlot.src = "images/lego/afro.png";
   headSlot.classList.remove("gone");
   hairChosen = true;
 }
@@ -33,7 +33,7 @@ function showMiddlepart() {
   const headSlot = document.getElementById("hair-slot");
   headSlot.src = "images/lego/middlepart.png";
   headSlot.classList.remove("gone");
-  hairChosen = true; // removed "var" so it updates the outer variable
+  hairChosen = true;
 }
 function showGumhead() {
   const headSlot = document.getElementById("head-slot");
@@ -41,7 +41,6 @@ function showGumhead() {
   headSlot.classList.remove("gone");
   faceChosen = true;
 }
-
 function showManhead() {
   const headSlot = document.getElementById("head-slot");
   headSlot.src = "images/lego/manhead.png";
@@ -50,7 +49,7 @@ function showManhead() {
 }
 function showFrecklehead() {
   const headSlot = document.getElementById("head-slot");
-  headSlot.src = "images/lego/frechead.png";
+  headSlot.src = "images/lego/frecklehead.png";
   headSlot.classList.remove("gone");
   faceChosen = true;
 }
@@ -103,64 +102,34 @@ function showPinkpants() {
   j4.classList.remove("gone");
   legsChosen = true;
 }
-function showConfetti() {
-  document.getElementById("x-img").classList.add("gone");
-  document.getElementById("confetti-img").classList.remove("gone");
-}
-
-function showX() {
-  document.getElementById("x-img").classList.remove("gone");
-  document.getElementById("checkmark").classList.add("gone");
-   checkmark.src = "images/lego/x.png";
-}
-
-function hideX() {
-  document.getElementById("x-img").classList.add("gone");
-  document.getElementById("checkmark").classList.remove("gone");
-     checkmark.src = "images/lego/confetti.png";
-}
-function resetProgress() {
-  j1.src = "";
-  j2.src = "";
-  j3.src = "";
-  j4.src = "";
-
-  j1.classList.add("gone");
-  j2.classList.add("gone");
-  j3.classList.add("gone");
-  j4.classList.add("gone");
-
-  document.getElementById("checkmark").classList.remove("gone");
-  document.getElementById("x-img").classList.add("gone");
-  document.getElementById("confetti-img").classList.add("gone");
-
-  hairChosen = false;
-  faceChosen = false;
-  torsoChosen = false;
-  legsChosen = false;
-}
-
 function allClicked() {
   score = score + 1;
   document.getElementById("clickcount").innerHTML = score;
   position = position + 5;
+
+  document.getElementById("rope").style.bottom = position + "px";
+  if (score > 1) {
+    document.getElementById("clickcount").style.color = "green";
+  } else if (score > 0) {
+    document.getElementById("clickcount").style.color = "red";
+  }
 }
 
+//https://www.w3schools.com/jsref/met_audio_play.asp
 function playSound() {
-  var goodClick = document.getElementById("my-click");
-  var badClick = document.getElementById("bad-click");
-  var checkmark = document.getElementById("checkmark");
-
-  if (hairChosen && faceChosen && torsoChosen && legsChosen) {
-    badClick.pause();
-    goodClick.currentTime = 0;
-    goodClick.play();
-    checkmark.src = "images/lego/confetti.png";
-    hideX();
-  } else {
-    goodClick.pause();
-    badClick.currentTime = 0;
-    badClick.play();
-    showX();
+  if (
+    hairChosen == true &&
+    faceChosen == true &&
+    torsoChosen == true &&
+    legsChosen == true
+  ) {
+    document.getElementById("my-click").play();
+  } else if (
+    hairChosen == false ||
+    faceChosen == false ||
+    torsoChosen == false ||
+    legsChosen == false
+  ) {
+    document.getElementById("bad-click").play();
   }
 }
