@@ -1,98 +1,87 @@
-
 console.log("JavaScript is linked and ready to go!");
 
-// VARIABLES
+// use variables to make your code shorter
 var j1 = document.getElementById("hair-slot");
 var j2 = document.getElementById("head-slot");
 var j3 = document.getElementById("torso-slot");
 var j4 = document.getElementById("legs-slot");
-
 var hairChosen = false;
 var torsoChosen = false;
 var faceChosen = false;
 var legsChosen = false;
 var score = 0;
 
-
-// HAIR OPTIONS
 function showSidepart() {
-  j1.src = "images/lego/sidepart.png";
-  j1.classList.remove("gone");
+  const hairSlot = document.getElementById("hair-slot");
+  hairSlot.src = "images/lego/sidepart.png";
+  hairSlot.classList.remove("gone"); // Unhides the image slot
   hairChosen = true;
 }
 
 function showUpdo() {
-  j1.src = "images/lego/updo.png";
-  j1.classList.remove("gone");
+  const hairSlot = document.getElementById("hair-slot");
+  hairSlot.src = "images/lego/updo.png";
+  hairSlot.classList.remove("gone");
   hairChosen = true;
 }
-
 function showAfro() {
-  j1.src = "images/lego/afroz.png";
-  j1.classList.remove("gone");
+  const headSlot = document.getElementById("hair-slot");
+  headSlot.src = "images/lego/afroz.png";
+  headSlot.classList.remove("gone");
   hairChosen = true;
 }
-
 function showMiddlepart() {
-  j1.src = "images/lego/middlepart.png";
-  j1.classList.remove("gone");
-  hairChosen = true;
+  const headSlot = document.getElementById("hair-slot");
+  headSlot.src = "images/lego/middlepart.png";
+  headSlot.classList.remove("gone");
+  hairChosen = true; // removed "var" so it updates the outer variable
 }
-
-
-// FACE OPTIONS
 function showGumhead() {
-  j2.src = "images/lego/gumhead.png";
-  j2.classList.remove("gone");
+  const headSlot = document.getElementById("head-slot");
+  headSlot.src = "images/lego/gumhead.png";
+  headSlot.classList.remove("gone");
   faceChosen = true;
 }
 
 function showManhead() {
-  j2.src = "images/lego/manhead.png";
-  j2.classList.remove("gone");
+  const headSlot = document.getElementById("head-slot");
+  headSlot.src = "images/lego/manhead.png";
+  headSlot.classList.remove("gone");
   faceChosen = true;
 }
-
 function showFrecklehead() {
-  j2.src = "images/lego/frechead.png";
-  j2.classList.remove("gone");
+  const headSlot = document.getElementById("head-slot");
+  headSlot.src = "images/lego/frechead.png";
+  headSlot.classList.remove("gone");
   faceChosen = true;
 }
-
 function showSpiderman() {
-  j2.src = "images/lego/spiderman.png";
-  j2.classList.remove("gone");
+  const headSlot = document.getElementById("head-slot");
+  headSlot.src = "images/lego/spiderman.png";
+  headSlot.classList.remove("gone");
   faceChosen = true;
 }
-
-
-// TORSO OPTIONS
 function showTux() {
   j3.src = "images/lego/tux.png";
   j3.classList.remove("gone");
   torsoChosen = true;
 }
-
 function showWeddingtux() {
   j3.src = "images/lego/weddingtux.png";
   j3.classList.remove("gone");
   torsoChosen = true;
 }
-
 function showLongsleeve() {
   j3.src = "images/lego/longsleeve.png";
   j3.classList.remove("gone");
   torsoChosen = true;
 }
-
 function showTanktop() {
   j3.src = "images/lego/tanktop.png";
   j3.classList.remove("gone");
   torsoChosen = true;
 }
 
-
-// LEG OPTIONS
 function showJeans() {
   j4.src = "images/lego/jeans.png";
   j4.classList.remove("gone");
@@ -110,24 +99,16 @@ function showMonster() {
   j4.classList.remove("gone");
   legsChosen = true;
 }
-
 function showPinkpants() {
   j4.src = "images/lego/pinkpants.png";
   j4.classList.remove("gone");
   legsChosen = true;
 }
-
-
-// CONFETTI
 function showConfetti() {
   document.getElementById("x-img").classList.add("gone");
-  document.getElementById("checkmark").src =
-    "images/lego/confetti.png";
-  document.getElementById("checkmark").classList.remove("gone");
+  document.getElementById("confetti-img").classList.remove("gone");
 }
 
-
-// CHECKMARK AND X
 function showX() {
   document.getElementById("x-img").classList.remove("gone");
   document.getElementById("checkmark").classList.add("gone");
@@ -137,9 +118,6 @@ function hideX() {
   document.getElementById("x-img").classList.add("gone");
   document.getElementById("checkmark").classList.remove("gone");
 }
-
-
-// RESET EVERYTHING
 function resetProgress() {
   j1.src = "";
   j2.src = "";
@@ -151,28 +129,25 @@ function resetProgress() {
   j3.classList.add("gone");
   j4.classList.add("gone");
 
-  var checkmark = document.getElementById("checkmark");
-
-  checkmark.src = "images/lego/checkmark.png";
-  checkmark.classList.remove("gone");
-
+  document.getElementById("checkmark").src = "images/lego/checkmark.png";
+  document.getElementById("checkmark").classList.remove("gone");
   document.getElementById("x-img").classList.add("gone");
 
   hairChosen = false;
   torsoChosen = false;
   faceChosen = false;
   legsChosen = false;
-
+  console.log(hairChosen);
+  console.log(faceChosen);
+  console.log(torsoChosen);
+  console.log(legsChosen);
   score = 0;
-
-  console.log("Progress reset!");
 }
 
-
-// PLAY SOUND AND CHECK COMPLETION
 function playSound() {
   var goodClick = document.getElementById("my-click");
   var badClick = document.getElementById("bad-click");
+  var checkmark = document.getElementById("checkmark");
 
   console.log(hairChosen);
   console.log(faceChosen);
@@ -180,21 +155,15 @@ function playSound() {
   console.log(legsChosen);
 
   if (hairChosen && faceChosen && torsoChosen && legsChosen) {
-
     badClick.pause();
-
     goodClick.currentTime = 0;
     goodClick.play();
-
-    showConfetti();
-
+    checkmark.src = "images/lego/confetti.png";
+    hideX();
   } else {
-
     goodClick.pause();
-
     badClick.currentTime = 0;
     badClick.play();
-
     showX();
   }
 }
