@@ -111,11 +111,13 @@ function showConfetti() {
 function showX() {
   document.getElementById("x-img").classList.remove("gone");
   document.getElementById("checkmark").classList.add("gone");
+   checkmark.src = "images/lego/x.png";
 }
 
 function hideX() {
   document.getElementById("x-img").classList.add("gone");
   document.getElementById("checkmark").classList.remove("gone");
+     checkmark.src = "images/lego/confetti.png";
 }
 function resetProgress() {
   j1.src = "";
