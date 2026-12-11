@@ -1,0 +1,263 @@
+/* the 100vh and 100vw set the size of the body to fill the viewport (screen) */
+body {
+  height: 100vh;
+  width: 100vw;
+  display: block;
+  margin: 0;
+  overflow: hidden;
+}
+.banner h1 {
+  font-size: 50px;
+  margin: 0;
+  font-family: "Fredoka", sans-serif;
+  font-size: 48px;
+  font-style: italic;
+  color: #ffffff;
+  letter-spacing: 1px;
+  margin-right: 16px;
+}
+/* build your layout */
+.box {
+  width: 100%;
+  height: 33.3%;
+}
+.section {
+  height: 25%;
+  width: 100%;
+  display: flex;
+}
+.banner {
+  width: 100%;
+  height: 20%;
+  align-items: center;
+  display: flex;
+}
+img {
+  max-height: 60%;
+  max-width: 60%;
+}
+.bottom {
+  height: 80%;
+  width: 100%;
+  display: flex;
+}
+.left-column {
+  height: 100%;
+  width: 60%;
+  display: block;
+}
+.middle-column {
+  height: 100%;
+  width: 28%;
+  display: flex;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.preview-piece {
+  display: block;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0 auto;
+  pointer-events: none;
+}
+.middle-column #torso-slot {
+  width: 110px;
+  height: auto;
+  max-width: none;
+}
+
+.middle-column #legs-slot {
+  width: 80px;
+  height: auto;
+  max-width: none;
+}
+.middle-column #hair-slot {
+  width: 90px;
+  height: auto;
+  max-width: none;
+}
+.middle-column #head-slot {
+  width: 86px;
+  height: auto;
+  max-width: none;
+}
+/* one width per slot so each piece scales proportionally */
+
+/* Style for your Lego preview slots */
+.middle-column img {
+  width: 70px;
+  height: 70px;
+  object-fit: contain;
+}
+.preview-piece {
+  max-width: 80px; /* Adjust this number to make them bigger or smaller */
+  height: auto; /* Keeps the image proportions correct */
+  display: block;
+  margin: 5px auto; /* Centers the piece and adds a little spacing between them */
+}
+.right-column {
+  height: 100%;
+  width: 12%;
+  display: block;
+}
+.bottom-row {
+  width: 100%;
+  height: 90%;
+  display: flex;
+}
+.section img {
+  height: 50%;
+  width: 60%;
+  object-fit: contain;
+}
+.checkmark-img {
+  max-width: 60%; /* Adjust this size smaller or bigger if needed */
+  height: auto; /* Keeps proportions correct */
+  object-fit: contain;
+}
+.center-content {
+  justify-content: center;
+  align-items: center;
+  display: flex;
+}
+.clickable3 {
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* Hover effect */
+.clickable3:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Active click effect */
+.clickable3:active {
+  transform: translateY(0px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+.gone {
+  display: none;
+}
+/* colors to see divs */
+.purple {
+  background-color: #c79aee;
+}
+.dark-purple {
+  background-color: #6c1ab4;
+}
+.gold {
+  background-color: #d3a047;
+}
+.yellow {
+  background-color: #ffeca7;
+}
+.black {
+  background-color: #000000;
+}
+.dark-grey {
+  background-color: #3a3b3c;
+}
+.light-grey {
+  background-color: #949090;
+}
+.lavender {
+  background-color: rgb(185, 103, 233);
+}
+.pink {
+  background-color: #ff8bec;
+}
+.magenta {
+  background-color: #7c39d8;
+}
+.teal {
+  background-color: #93a5f4;
+}
+
+@media only screen and (max-width: 600px) {
+  .banner {
+    height: 15%;
+  }
+  .banner h1 {
+    font-size: 32px;
+  }
+  .bottom {
+    display: flex;
+    flex-wrap: wrap;
+    height: 85%;
+  }
+  .left-column {
+    width: 65%;
+    height: 80%;
+  }
+  .middle-column {
+    width: 35%;
+    height: 80%;
+  }
+  .right-column {
+    width: 100%;
+    height: 20%;
+    display: flex;
+  }
+  .box {
+    width: 33.33%;
+    height: 100%;
+    box-sizing: border-box;
+  }
+  .checkmark-img {
+    width: auto;
+    height: 75%;
+    max-width: 80%;
+    max-height: 80%;
+    object-fit: contain;
+  }
+}
+@media only screen and (max-width: 500px) {
+  .banner {
+    width: 100%;
+    height: 10%;
+  }
+  .left-column {
+    height: 50%;
+    width: 100%;
+    display: block;
+    background-color: #ff8bec;
+  }
+  .middle-column {
+    height: 30%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .right-column {
+    height: 20%;
+    width: 100%;
+    display: flex;
+  }
+  .bottom {
+    display: block;
+    height: 90%;
+    overflow: hidden;
+  }
+  .box {
+    width: 33.33%;
+    height: 100%;
+  }
+  .middle-column img {
+    max-height: 40px; /* Adjust height so they fit nicely */
+    width: auto;
+    object-fit: contain;
+  }
+  .banner h1 {
+    font-size: 20px;
+    margin: 0;
+  }
+}
