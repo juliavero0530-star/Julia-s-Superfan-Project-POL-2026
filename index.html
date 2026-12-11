@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <title>LEGO website</title>
+  </head>
+  <body>
+      <div class="banner dark-purple center-content">
+        <h1>Julia's Build Your Own Lego</h1>
+        <img src="images/lego/logo.png"class="clickable3" id="reset" onclick="resetProgress()" />
+      </div>
+    <div class="bottom light-grey">
+    <div class="left-column purple">
+    <div class="section pink center-content">
+      <img src="images/lego/sidepart.png" class="clickable3" id="sidepart" onclick="showSidepart()" />
+      <img src="images/lego/updo.png"class="clickable3" id="updo" onclick="showUpdo()" />
+      <img src="images/lego/afroz.png" class="clickable3" id="afro" onclick="showAfro()" />
+      <img src="images/lego/middlepart.png" class="clickable3" id="middlepart" onclick="showMiddlepart()" />
+    </div>
+    <div class="section pink center-content">
+      <img src="images/lego/gumhead.png" class="clickable3"id="gumhead" onclick="showGumhead()" />
+      <img src="images/lego/manhead.png" class="clickable3"id="manhead" onclick="showManhead()" />
+      <img src="images/lego/frechead.png" class="clickable3" id="frecklehead" onclick="showFrecklehead()" />
+      <img src="images/lego/spiderman.png" class="clickable3"id="spiderman" onclick="showSpiderman()" />
+    </div>
+    <div class="section pink center-content">
+      <img src="images/lego/tux.png" class="clickable3"id="tux" onclick="showTux()"/>
+      <img src="images/lego/weddingtux.png" class="clickable3" onclick="showWeddingtux()" />
+      <img src="images/lego/longsleeve.png" class="clickable3" id="longsleeve" onclick="showLongsleeve()" />
+      <img src="images/lego/tanktop.png" class="clickable3" id="tanktop" onclick="showTanktop()" />
+    </div>
+    <div class="section pink center-content">
+      <img src="images/lego/jeans.png"class="clickable3" onclick="showJeans()"/>
+      <img src="images/lego/monster.png"class="clickable3" onclick="showMonster()"/>
+      <img src="images/lego/pinkpants.png"class="clickable3" onclick="showPinkpants()"/>
+      <img src="images/lego/jorts.png"class="clickable3" onclick="showJorts()"/>
+    </div>
+    </div>
+    <div class="middle-column teal">
+      <img id="hair-slot" class="gone preview-piece" src="" alt="Hair" />
+      <img id="head-slot" class="gone preview-piece" src="" alt="Head" />
+      <img id="torso-slot" class="gone preview-piece" src="" alt="Torso" />
+      <img id="legs-slot" class="gone preview-piece" src="" alt="Legs" />
+    </div>
+    <div class="right-column blue">
+    <div class="box lavender"></div>
+    <div class="box purple center-content">
+      <img src="images/lego/checkmark.png"class="checkmark-img clickable3" id="checkmark" onclick="playSound()"/>
+      <img id="x-img" class="gone popup-img clickable3" src="images/lego/x.png" onclick="hideX()" />
+    </div>
+    <div class="box lavender"></div>
+    </div>
+
+    <!-- this is an audio file you can play using JavaScript -->
+    <audio src="sounds/yayy.mp3" id="my-click"></audio>
+    <audio src="sounds/bad.mp3" id="bad-click"></audio>
+    <script src="script.js"></script>
+  </body>
+</html>
